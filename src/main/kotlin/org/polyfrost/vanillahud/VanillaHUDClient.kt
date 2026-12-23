@@ -14,6 +14,7 @@ import java.util.function.Consumer
 import org.polyfrost.oneconfig.api.hud.v1.HudGroups
 import org.polyfrost.oneconfig.api.hud.v1.HudManager
 import org.polyfrost.vanillahud.compat.HudElementCompat
+import org.polyfrost.vanillahud.config.VanillaHudConfig
 import org.polyfrost.vanillahud.hud.AirHud
 import org.polyfrost.vanillahud.hud.ArmorHud
 import org.polyfrost.vanillahud.hud.ExperienceBarHud
@@ -53,6 +54,7 @@ object VanillaHUDClient : ClientModInitializer {
     }
 
     private fun setup() {
+        VanillaHudConfig.preload()
         Huds.all.forEach {
             HudManager.register(it, "vanillahud", "/assets/vanillahud/vanillahud_dark.svg")
         }
